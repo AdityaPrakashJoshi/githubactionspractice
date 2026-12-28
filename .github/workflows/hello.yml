@@ -31,7 +31,7 @@ jobs:
       echo "Operating System: ${{ runner.os }}"
       echo "Architecture: ${{ runner.arch }}"
       echo "Runner Name: ${{ runner.name }}"
-      echo "Workspace: ${{ runner.workspace }}"
+      echo "Workspace:: ${{ runner.workspace }}"
   lint:
     runs-on: ubuntu-latest
     steps:
