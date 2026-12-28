@@ -21,5 +21,6 @@ jobs:
       - name: Intentional failure
         run: exit 1
 
-      - name: This should be skipped
-        run: echo "Did this execute?"
+      - name: Failure notification
+        if: failure()
+        run: echo "A previous step failed!"
