@@ -32,6 +32,14 @@ jobs:
         echo "Architecture: ${{ runner.arch }}"
         echo "Runner Name: ${{ runner.name }}"
         echo "Workspace:: ${{ runner.workspace }}"
+    - name: Generate application version
+      id: version
+      run: echo "app_version=2.0" >> "$GITHUB_OUTPUT"
+
+    - name: Display application version
+      run: echo "Version: ${{ steps.version.outputs.app_version }}"
+  
+  
   lint:
     runs-on: ubuntu-latest
     steps:
