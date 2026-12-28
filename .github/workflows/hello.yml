@@ -26,10 +26,10 @@ jobs:
       env:
         APP_VERSION: "1.0"
       run: |
-        echo "Application: $APP_NAME"
-        echo "Environment: $APP_ENV"
-        echo "Version: $APP_VERSION"
-
+        echo "Repository: ${{ github.repository }}"
+        echo "Branch: ${{ github.ref_name }}"
+        echo "Actor: ${{ github.actor }}"
+        echo "Event: ${{ github.event_name }}"
   lint:
     runs-on: ubuntu-latest
     steps:
