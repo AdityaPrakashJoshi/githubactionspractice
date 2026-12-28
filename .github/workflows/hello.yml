@@ -17,3 +17,9 @@ jobs:
 
       - name: Print a message
         run: echo "Hello from GitHub Actions"
+
+      - name: Intentional failure
+        run: exit 1
+
+      - name: This should be skipped
+        run: echo "Did this execute?"
