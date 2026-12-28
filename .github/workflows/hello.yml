@@ -19,8 +19,8 @@ jobs:
         run: echo "Hello from GitHub Actions"
 
       - name: Intentional failure
+        continue-on-error: true
         run: exit 1
 
-      - name: Cleanup
-        if: always()
-        run: echo "Cleanup executed"
+      - name: Continue after failure
+        run: echo "Workflow continued successfully!"
