@@ -15,11 +15,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Run tests
-        run: echo "Running tests..."
+      - run: echo "Running tests"
 
   lint:
     runs-on: ubuntu-latest
     steps:
-      - name: Run lint checks
-        run: echo "Running lint checks..."
+      - run: echo "Running lint"
+
+  build:
+    needs: [test, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Building Docker image"
