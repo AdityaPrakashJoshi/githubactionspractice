@@ -20,10 +20,18 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Running lint"
+      - run: exit 1
 
   build:
     needs: [test, lint]
     runs-on: ubuntu-latest
     steps:
       - run: echo "Building Docker image"
+
+  notify:
+    needs: [test, lint]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify failure
+        run: echo "A previous job failed!"
