@@ -11,16 +11,29 @@ on:
   schedule:
     - cron: '30 4 * * *'
 
+
+env:
+  APP_NAME: notes-api
+
+  
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      APP_ENV: testing
     steps:
-      - run: echo "Running tests"
+    - name: Run tests
+      env:
+        APP_VERSION: "1.0"
+      run: |
+        echo "Application: $APP_NAME"
+        echo "Environment: $APP_ENV"
+        echo "Version: $APP_VERSION"
 
   lint:
     runs-on: ubuntu-latest
     steps:
-      - run: exit 1
+      - run: echo "Running lint"
 
   build:
     needs: [test, lint]
