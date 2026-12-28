@@ -27,11 +27,11 @@ jobs:
         APP_VERSION: "1.0"
       run: |
     - name: Display runner context
-    run: |
-      echo "Operating System: ${{ runner.os }}"
-      echo "Architecture: ${{ runner.arch }}"
-      echo "Runner Name: ${{ runner.name }}"
-      echo "Workspace:: ${{ runner.workspace }}"
+      run: |
+        echo "Operating System: ${{ runner.os }}"
+        echo "Architecture: ${{ runner.arch }}"
+        echo "Runner Name: ${{ runner.name }}"
+        echo "Workspace:: ${{ runner.workspace }}"
   lint:
     runs-on: ubuntu-latest
     steps:
