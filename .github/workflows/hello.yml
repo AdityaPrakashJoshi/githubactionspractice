@@ -21,6 +21,6 @@ jobs:
       - name: Intentional failure
         run: exit 1
 
-      - name: Failure notification
-        if: failure()
-        run: echo "A previous step failed!"
+      - name: Cleanup
+        if: always()
+        run: echo "Cleanup executed"
