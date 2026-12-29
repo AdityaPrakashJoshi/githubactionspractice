@@ -72,8 +72,8 @@ jobs:
 
   notify:
     needs: [test, lint]
-    if: failure()
+    if: "needs.lint.result == 'failure'"
     runs-on: ubuntu-latest
     steps:
       - name: Notify failure
-        run: echo "A previous job failed!"
+        run: echo "A lint job failed!"
