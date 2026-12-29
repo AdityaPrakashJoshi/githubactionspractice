@@ -57,7 +57,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run lint
-        run: echo "Running lint"
+        run: exit 1  # Simulate a lint failure
+        #run: echo "Running lint"
 
   build:
     needs: [test, lint]
