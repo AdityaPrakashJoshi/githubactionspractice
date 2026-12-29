@@ -53,6 +53,9 @@ jobs:
         run: |
           echo "Version: ${{ steps.version.outputs.app_version }}"
 
+      - name: Display deployment environment
+        run: echo "Deployment environment: ${{ vars.DEPLOY_ENV }}"
+
   lint:
     runs-on: ubuntu-latest
     steps:
