@@ -19,7 +19,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     outputs: 
-      appp_version: {{ steps.version.outputs.app_version }}
+      appp_version: ${{ steps.version.outputs.app_version }}
     env:
       APP_ENV: testing
     steps:
@@ -49,9 +49,8 @@ jobs:
       - name: Display application version
         run: |
           echo "Version: ${{ steps.version.outputs.app_version }}"
-
       - name: Display version from test job
-  run: echo "Building application version ${{ needs.test.outputs.app_version }}"
+        run: echo "Building application version ${{ needs.test.outputs.app_version }}"
   lint:
     runs-on: ubuntu-latest
     steps:
