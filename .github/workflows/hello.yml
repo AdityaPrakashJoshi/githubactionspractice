@@ -73,7 +73,7 @@ jobs:
 
   notify:
     needs: [test, lint]
-    if: "needs.lint.result == 'failure'"
+    if: always() && "needs.lint.result == 'failure'"
     runs-on: ubuntu-latest
     steps:
       - name: Notify failure
