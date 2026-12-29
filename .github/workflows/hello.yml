@@ -18,10 +18,13 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
-    outputs: 
-      appp_version: ${{ steps.version.outputs.app_version }}
+
+    outputs:
+      app_version: ${{ steps.version.outputs.app_version }}
+
     env:
       APP_ENV: testing
+
     steps:
       - name: Run tests
         env:
@@ -49,18 +52,23 @@ jobs:
       - name: Display application version
         run: |
           echo "Version: ${{ steps.version.outputs.app_version }}"
-      - name: Display version from test job
-        run: echo "Building application version ${{ needs.test.outputs.app_version }}"
+
   lint:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Running lint"
+      - name: Run lint
+        run: echo "Running lint"
 
   build:
     needs: [test, lint]
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Building Docker image"
+      - name: Display version from test job
+        run: |
+          echo "Building application version ${{ needs.test.outputs.app_version }}"
+
+      - name: Build Docker image
+        run: echo "Building Docker image"
 
   notify:
     needs: [test, lint]
